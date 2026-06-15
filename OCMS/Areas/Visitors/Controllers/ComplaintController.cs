@@ -13,16 +13,14 @@ using System.Web.Mvc;
 
 namespace OCMS.Areas.Visitors.Controllers
 {
-    public class ComplaintController : CookiesService
+    public class ComplaintController : UserBaseService
     {
         // GET: Visitors/Complaint
         private readonly ComplaintService complaintservice = new ComplaintService();
+        private readonly UserServices userServices = new UserServices();
         public ActionResult Complaint()
         {
-            if (!IsExistCookie(CookiesKey.UserId))
-            {
-                return RedirectToAction("Login", "Account", new { area = "Users" });
-            }
+
             return View();
         }
 
@@ -30,23 +28,19 @@ namespace OCMS.Areas.Visitors.Controllers
         public ActionResult SaveComplaint(AddComplaintDto complaintdto)
         {
 
-            if (!IsExistCookie(CookiesKey.Status))
-            {
-                return Json(new { requestUrl = Url.Action("Login", "Account", new { area = "Users" }) });
-            }
+            var user = userServices.GetbyIDService(Guid.Parse(GetCookies(CookiesKey.UserId)));
+            if (user.Status == UserStatus.Pending
+                || user.Status == UserStatus.Suspended 
+                || user.Status == UserStatus.Rejected)
 
-            var status = GetCookies(CookiesKey.Status);
-            if(status == UserStatus.Pending.ToString() 
-                || status == UserStatus.Suspended.ToString() 
-                || status == UserStatus.Rejected.ToString() )
             {
                 return Json(new { requestUrl = Url.Action("StatusView", "Status", new { area = "Visitors" }) });
             }
-               
-               
+
+
             complaintdto.ImageUrl = complaintdto.ImageFile != null ? ImageUpload(complaintdto.ImageFile) : null;
-            complaintdto.UserId =Guid.Parse(GetCookies(CookiesKey.UserId));
-            
+            complaintdto.UserId = Guid.Parse(GetCookies(CookiesKey.UserId));
+
             var response = complaintservice.AddComplaintService(complaintdto);
             return Json(response, JsonRequestBehavior.AllowGet);
         }

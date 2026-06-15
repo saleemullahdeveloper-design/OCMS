@@ -234,6 +234,7 @@
     <Compile Include="Areas\Admin\AdminAreaRegistration.cs" />
     <Compile Include="Areas\Admin\Controllers\AdminHomeController.cs" />
     <Compile Include="Areas\Admin\Controllers\UserManagerController.cs" />
+    <Compile Include="Areas\Admin\Controllers\UserManagmentController.cs" />
     <Compile Include="Areas\Users\Controllers\AccountController.cs" />
     <Compile Include="Areas\Visitors\Controllers\ComplaintController.cs" />
     <Compile Include="Areas\Visitors\Controllers\StatusController.cs" />
@@ -241,17 +242,22 @@
     <Compile Include="Areas\Visitors\VisitorsAreaRegistration.cs" />
     <Compile Include="Authentication\CookiesService.cs" />
     <Compile Include="Authentication\CookiesKey.cs" />
+    <Compile Include="Authentication\UserBaseService.cs" />
     <Compile Include="Common\CustomClasses\Enums\ComplaintEnums\ComplaintStatus.cs" />
     <Compile Include="Common\CustomClasses\UserRequestType.cs" />
     <Compile Include="Dtos\AddUserDto.cs" />
     <Compile Include="Dtos\CategoryDtos\GetCategoryDto.cs" />
     <Compile Include="Dtos\ComplaintDtos\AddComplaintDto.cs" />
+    <Compile Include="Dtos\ComplaintDtos\GetComplaintDto.cs" />
     <Compile Include="Dtos\GetUserDto.cs" />
     <Compile Include="Dtos\GetUserStatusDto.cs" />
     <Compile Include="Dtos\UpdateStatusDto.cs" />
     <Compile Include="Dtos\UserLoginDto.cs" />
+    <Compile Include="Helper\EmailController.cs" />
+    <Compile Include="Helper\Emailservice\EmailService.cs" />
     <Compile Include="Mappers\CategoryMappers\GetCategoryMapper.cs" />
     <Compile Include="Mappers\ComplaintMappers\AddComplaintMapper.cs" />
+    <Compile Include="Mappers\ComplaintMappers\GetComplaintMapper.cs" />
     <Compile Include="Mappers\GetUserListMapper.cs" />
     <Compile Include="Mappers\UpdateStatusMapper.cs" />
     <Compile Include="Mappers\UserEncryptorMapper.cs" />
@@ -2102,9 +2108,13 @@
     <Content Include="Areas\Visitors\Views\Shared\_VisitorLayout.cshtml" />
     <Content Include="Areas\Visitors\Views\Complaint\Complaint.cshtml" />
     <Content Include="Areas\Visitors\Views\Visitor\Index.cshtml" />
-    <Content Include="Areas\Visitors\Views\Status\StatusView.cshtml" />
     <Content Include="Areas\Visitors\Views\Visitor\About.cshtml" />
     <Content Include="Areas\Visitors\Views\Visitor\Contact.cshtml" />
+    <Content Include="Areas\Visitors\Views\Status\StatusView.cshtml" />
+    <Content Include="Areas\Admin\Views\Shared\_OcmsAdminLayout.cshtml" />
+    <Content Include="Areas\Admin\Views\AdminHome\admin.cshtml" />
+    <Content Include="Areas\Admin\Views\UserManagment\Userss.cshtml" />
+    <Content Include="Areas\Admin\Views\UserManagment\_loadUserss.cshtml" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
@@ -2131,10 +2141,12 @@
     <Content Include="Views\Home\Contact.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Areas\Admin\Views\UserManager\_loadUsers.cshtml" />
+    <Content Include="Views\Email\OtpTest.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Areas\Admin\Data\" />
+    <Folder Include="Areas\Admin\Views\admin\" />
     <Folder Include="Areas\Admin\Views\checking\" />
     <Folder Include="Areas\Users\Views\Shared\" />
     <Folder Include="Areas\Visitors\Data\" />

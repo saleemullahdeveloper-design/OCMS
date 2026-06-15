@@ -35,14 +35,12 @@ namespace OCMS.Areas.Users.Controllers
             {
                 if (!IsExistCookie(CookiesKey.UserId))     //cookies check if login info doesn't exist then save it 
                 {
-                    RemoveCookies(CookiesKey.UserId);
-                    RemoveCookies(CookiesKey.Status);
-                    AppendCookies(CookiesKey.UserId,response.UserId.ToString(), DateTime.Now.AddDays(2));     
-                    AppendCookies(CookiesKey.Status,response.Status.ToString(), DateTime.Now.AddDays(2));     
+                    RemoveCookies(CookiesKey.UserId);        
+                    AppendCookies(CookiesKey.UserId,response.UserId.ToString(), DateTime.Now.AddDays(2));
+                    return Json(operationStatus, JsonRequestBehavior.AllowGet);
                 }
-                AppendCookies(CookiesKey.UserId, response.UserId.ToString(), DateTime.Now.AddDays(2));
-                AppendCookies(CookiesKey.Status, response.Status.ToString(), DateTime.Now.AddDays(2));
 
+                AppendCookies(CookiesKey.UserId, response.UserId.ToString(), DateTime.Now.AddDays(2));
                 return Json(operationStatus, JsonRequestBehavior.AllowGet);
             }
             return Json(operationStatus, JsonRequestBehavior.AllowGet);
